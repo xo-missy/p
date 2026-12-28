@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2027 Roadmap</title>
+<meta name="claude:search" content="A calm personal goal tracker for 2027 with daily check-ins, weekly habit counters, quarterly goals, savings and weight progress bars, and a 12-month checklist. Also known as a habit tracker or year planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf5e9;--card:#fffdf7;--line:#eadfca;--ink:#2e2e2c;--soft:#66635c;--sage:#6f8f68;--sagebg:#e8efe1;--terra:#b4603f;--terrabg:#f7e7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:92px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:1.7rem}h2{font-size:1.2rem}h3{font-size:1rem}
+p{margin:4px 0}.soft{color:var(--soft);font-size:.9rem}
+header,main{max-width:980px;margin:0 auto;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:8px 14px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+input[type=text],input[type=number],input[type=date]{font:inherit;color:inherit;width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+label.field{display:block;font-size:.9rem;color:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+nav button{border:0;padding:6px 2px;font-size:.85rem;font-weight:600;color:var(--soft)}
+nav button[aria-selected=true],.qtabs button[aria-selected=true]{background:var(--terra);color:#fff}
+@media(min-width:760px){body{padding-bottom:24px}nav{position:static;max-width:948px;margin:0 auto;border:1px solid var(--line);border-radius:16px}}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 2px 10px rgba(90,70,30,.05)}
+.card>h2{margin-bottom:8px}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 10px;margin:6px 0;border-radius:14px;cursor:pointer;border:1px solid var(--line)}
+.check input,.dot input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #b9ad95;border-radius:9px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.check input:checked,.dot input:checked{background:var(--sage);border-color:var(--sage);animation:pop .3s}
+.check input:checked::after,.dot input:checked::after{content:"✓";color:#fff;font-weight:700}
+.check:has(input:checked){background:var(--sagebg);border-color:var(--sagebg)}
+@keyframes pop{50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.habit{padding:10px 0;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dot{display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--soft);gap:2px;cursor:pointer}
+.dot input{width:44px;height:44px;border-radius:50%}
+.bar{height:14px;border-radius:99px;background:#efe6d3;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .4s}
+.banner{background:var(--terrabg);border-radius:16px;padding:12px 16px}
+.mvd{width:100%;border:2px dashed var(--terra);color:var(--terra);font-weight:600}
+.mvd[aria-pressed=true]{background:var(--terra);color:#fff;border-style:solid}
+.qtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px;font-size:.8rem}
+.chip.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.months{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.now{border:2px solid var(--terra)}
+.months .check{min-height:44px;font-size:.9rem;margin:4px 0}
+.weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:8px}
+.weeks i{aspect-ratio:1;border-radius:4px;background:#efe6d3}
+.weeks i.some{background:#c3d2bb}.weeks i.full{background:var(--sage)}.weeks i.cur{outline:2px solid var(--terra)}
+.book{display:flex;gap:10px;align-items:center;margin:8px 0}
+.book .check{margin:0;border:0;padding:0;background:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>My 2027 Roadmap</h1>
+  <p class="soft">Small steps, kept often. You don't have to do it all today.</p>
+</header>
+<nav role="tablist" aria-label="Sections"></nav>
+<main>
+  <section id="today" class="grid"></section>
+  <section id="quarters" class="grid" hidden></section>
+  <section id="money" class="grid" hidden></section>
+  <section id="monthly" hidden></section>
+  <section id="reset" class="grid" hidden></section>
+  <div class="card" style="margin-top:14px">
+    <h2>Keep your progress safe</h2>
+    <p class="soft">Everything saves automatically in this browser only. Phone and laptop don't sync, so back up often (Sunday reset is a good time).</p>
+    <div class="row" style="justify-content:flex-start;margin-top:10px">
+      <button id="exp">Export / Backup Data</button>
+      <button id="copy">Copy backup text</button>
+      <button id="imp">Restore from backup</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="confirm" class="banner" hidden style="margin-top:10px">
+      <p>Replace what is in this browser with the backup?</p>
+      <button id="yes">Yes, restore</button> <button id="no">Cancel</button>
+    </div>
+    <p id="msg" role="status" class="soft"></p>
+    <textarea id="out" hidden readonly rows="5" style="width:100%"></textarea>
+  </div>
+</main>
+<script>
+const KEY='roadmap2027';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const blank=()=>({v:1,days:{},weeks:{},goals:{},weight:{start:'',current:''},money:{saved:'',expenses:''},mtnn:{},months:{},bake:0,books:{},faceStart:'2027-01-04',window:'',extra:{},read:{},resets:{},notes:{},tab:'today',q:0});
+let S=blank(), storageOK=true;
+function load(){try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(blank(),JSON.parse(t))}catch(e){storageOK=false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOK=false;say('This browser is blocking storage, so changes will not be kept. Please open in a normal (not private) window.')}}
+const $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>add(d,-((d.getDay()+6)%7));
+let view=null; // null = today
+const cur=()=>view?parse(view):parse(iso(new Date()));
+const dk=()=>iso(cur()), wk=()=>iso(monday(cur()));
+const day=()=>S.days[dk()]||{};
+const week=(k=wk())=>S.weeks[k]||{};
+const setDay=(k,v)=>{(S.days[dk()]||={})[k]=v};
+const setWeek=(k,v)=>{(S.weeks[wk()]||={})[k]=v};
+
+/* checkbox registry: every box has a getter and setter */
+const boxes=[];
+function box(get,set,label,cls='check'){
+  const l=document.createElement('label');l.className=cls;
+  const i=document.createElement('input');i.type='checkbox';
+  const s=document.createElement('span');s.textContent=label||'';
+  l.append(i,s);
+  i.onchange=()=>{set(i.checked);save();update()};
+  boxes.push([i,get]);
+  return l;
+}
+const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);Object.assign(e,attrs);if(html)e.innerHTML=html;return e};
+const card=(parent,title,cls='')=>{const c=el('div',{className:'card '+cls},title?'<h2>'+title+'</h2>':'');parent.append(c);return c};
+const bar=id=>'<div class="bar"><i id="'+id+'"></i></div>';
+const fill=(id,n,t)=>$(id).style.width=(t?Math.min(100,100*n/t):0)+'%';
+const dots=(parent,key,labels,store=week,put=setWeek)=>{
+  const d=el('div',{className:'dots'});
+  labels.forEach((lb,i)=>d.append(box(()=>!!(store()[key]||[])[i],v=>{const a=[...(store()[key]||[])];a[i]=v;put(key,a)},lb,'dot')));
+  parent.append(d);
+};
+const count=a=>(a||[]).filter(Boolean).length;
+
+/* ---------- Today ---------- */
+const T=$('today');
+const top1=el('div',{className:'wide'},'<div class="banner" id="warm" hidden></div><div class="row" style="margin-top:8px"><button id="prev" aria-label="Previous day">‹</button><div style="text-align:center"><h2 id="date"></h2><p class="soft" id="streak"></p></div><button id="next" aria-label="Next day">›</button></div>');
+T.append(top1);
+const anchor=card(T,'Daily anchors');
+const mvdBtn=el('button',{className:'mvd'});anchor.append(mvdBtn);
+const anchorLabels=[];
+[['prayer','20-min Morning Bible & Prayer (before phone)','10-min Morning Bible & Prayer (before phone)'],
+ ['calories','Calorie intake tracked','Calorie intake tracked (a quick note counts)'],
+ ['ai','AI Data Training session completed','AI Data Training: half session']].forEach(([k,full,half])=>{
+  const b=box(()=>!!day()[k],v=>setDay(k,v),full);anchor.append(b);anchorLabels.push([b.lastChild,full,half]);
+});
+const mini=box(()=>day().slot!=null,v=>{
+  const a=[...(week().workout||[])];
+  if(v){let i=[0,1,2,3].find(i=>!a[i]);if(i==null){setDay('slot',-1);return}a[i]=true;setDay('slot',i)}
+  else{if(day().slot>=0)a[day().slot]=false;setDay('slot',null)}
+  setWeek('workout',a);
+},'Bonus: 15-min Pilates (counts as a workout)');
+anchor.append(mini);
+anchor.append(el('p',{id:'cheer',className:'soft'}));
+mvdBtn.onclick=()=>{setDay('mvd',!day().mvd);save();update()};
+
+const ex=card(T,'Fasting and focus');
+ex.append(box(()=>!!day().if,v=>setDay('if',v),'Intermittent fast kept'));
+const wl=el('label',{className:'field'},'My eating window');
+const wi=el('input',{type:'text',placeholder:'Set your own hours'});
+wi.oninput=()=>{S.window=wi.value;save()};wl.append(wi);ex.append(wl);
+ex.append(box(()=>!!day().ns,v=>setDay('ns',v),'North Star'));
+ex.append(el('p',{id:'nsc',className:'soft'}));
+
+const wkc=card(T,'This week');
+wkc.append(el('p',{id:'range',className:'soft'}));
+const habit=(title,id)=>{const h=el('div',{className:'habit'},'<div class="row"><h3>'+title+'</h3><strong id="'+id+'"></strong></div>');wkc.append(h);return h};
+dots(habit('Workouts','c-workout'),'workout',['Pilates','Pilates','Any','Any']);
+dots(habit('Journaling','c-journal'),'journal',['1','2','3']);
+dots(habit('Podcasts / TED Talks','c-podcast'),'podcast',['1','2']);
+[['fast','Friday Fast (6 AM – 3 PM)'],['reset','Sunday 30-min Reset (clean + plan week)'],['friend','Reach out to 1 friend']]
+ .forEach(([k,t])=>wkc.append(box(()=>!!week()[k],v=>setWeek(k,v),t)));
+
+/* ---------- Quarters ---------- */
+const fund3=()=>+S.money.expenses>0&&+S.money.saved>=3*S.money.expenses;
+const wg=(id,t,n)=>[id,t,{auto:()=>lost()>=n,note:()=>lost()+' kg lost so far (target '+n+' kg)',go:'money'}];
+const lost=()=>{const a=parseFloat(S.weight.start),b=parseFloat(S.weight.current);return a>0&&b>0?Math.max(0,Math.round((a-b)*100)/100):0};
+const BOOKS=[
+ ['Chinua Achebe',['Things Fall Apart','No Longer at Ease','A Man of the People','Arrow of God']],
+ ['Chimamanda Ngozi Adichie',['Purple Hibiscus','The Thing Around Your Neck','Half of a Yellow Sun','Americanah']],
+ ['Ben Okri',['Incidents at the Shrine','Stars of the New Curfew','The Famished Road','Songs of Enchantment']],
+ ['Wole Soyinka',['The Lion and the Jewel','Aké: The Years of Childhood','The Man Died','Chronicles from the Land of the Happiest People on Earth']]];
+const readIn=q=>[0,1,2,3].filter(i=>S.read[q+'-'+i]).length;
+const bg=q=>['b'+q,'Read 2 non-academic books',{auto:()=>readIn(q)>=2,note:()=>readIn(q)+' of 2 read (pick from the list below)'}];
+const faith=q=>[[q+'sun','Watch the sunrise at least once'],[q+'place','Visit at least 2 new places'],[q+'evan','Evangelize to 5 people'],[q+'hobby','Hobby-max'],[q+'bible','Read 3 books of the Bible (2 if they are long)']];
+const QS=[
+ ['Jan–Mar','Your first win in every area',[bg(0),...faith('q1'),
+  ['q1face','Launch faceless page (3 posts a week)',{go:'money'}],['q1fund','Emergency fund: 1 month of expenses',{auto:()=>+S.money.expenses>0&&+S.money.saved>=+S.money.expenses,go:'money'}],['q1port','Simple modeling portfolio and 1 application',{opt:true}],
+  ['q1ai','Secure steady AI training / annotation income'],['q1acct','Open a Bamboo, Trove or Cowrywise account'],['q1mtnn','Start monthly MTNN investing'],['q1ba','Learn a skill: business analysis'],['q1inv','Learn a skill: investing'],wg('q1w','Lose 3–4 kg',3),['q1v','Volunteer spot #1']]],
+ ['Apr–Jun','Build and launch',[bg(1),...faith('q2'),
+  ['q2hack','Learn a skill: ethical hacking'],['q2morse','Learn a skill: Morse code'],['q2face','Keep posting on faceless page (3 a week)',{go:'money'}],['q2inv','Keep investing in MTNN monthly'],wg('q2w','Reach 6–8 kg total weight loss',6),['q2v2','Volunteer spot #2'],['q2v3','Volunteer spot #3'],
+  ['q2port','Plus-size modeling portfolio',{opt:true}],['q2apps','Apply to 3 agencies or casting calls',{opt:true}]]],
+ ['Jul–Sep','Grow and explore',[bg(2),...faith('q3'),
+  ['q3face','Keep posting on faceless page (3 a week)',{go:'money'}],['q3inv','Keep investing in MTNN monthly'],['q3data','Learn a skill: data analysis'],['q3lang','Learn a skill: beginner conversational language'],['q3ef','3-month emergency fund',{auto:fund3,go:'money'}],wg('q3w','Reach 9–12 kg total weight loss',9),['q3v','Volunteer spot #4']]],
+ ['Oct–Dec','Finish strong',[bg(3),...faith('q4'),
+  ['q4face','Keep posting on faceless page (3 a week)',{go:'money'}],['q4inv','Keep investing in MTNN monthly'],['q4soc','Learn a skill: SOC analysis'],['q4cro','Learn a skill: crocheting'],['q4ef','Emergency fund of 3–6 months',{auto:fund3,go:'money'}],wg('q4w','Reach 12–15 kg total weight loss',12),['q4v','Volunteer spot #5']]]];
+const Q=$('quarters');
+const qt=el('div',{className:'qtabs wide',role:'tablist'});Q.append(qt);
+const notes=[], panels=[];
+QS.forEach(([span,theme,goals],n)=>{
+  const b=el('button',{},'<strong>Q'+(n+1)+'</strong><br><small>'+span+'</small>');
+  b.onclick=()=>{S.q=n;save();update()};qt.append(b);
+  const p=el('div',{className:'card wide'},'<h2>Q'+(n+1)+': '+theme+'</h2><p class="soft" id="qs'+n+'"></p>'+bar('qb'+n));
+  goals.forEach(([id,text,o={}])=>{
+    const get=o.auto||(()=>!!S.goals[id]);
+    const row=box(get,v=>S.goals[id]=v,text+(o.opt?' (optional)':''));
+    if(o.auto)row.firstChild.disabled=true;
+    p.append(row);
+    if(o.note||o.go){const r=el('p',{className:'soft'});const s=el('span');r.append(s);
+      if(o.go){const go=el('button',{textContent:'Open tracker ›'});go.style.marginLeft='8px';go.onclick=()=>show(o.go);r.append(go)}
+      p.append(r);notes.push([s,o.note])}
+  });
+  p.insertAdjacentHTML('beforeend','<h3 style="margin-top:14px">Author of the quarter: '+BOOKS[n][0]+'</h3>');
+  BOOKS[n][1].forEach((t,i)=>p.append(box(()=>!!S.read[n+'-'+i],v=>S.read[n+'-'+i]=v,t)));
+  p.insertAdjacentHTML('beforeend','<p class="soft" style="margin-top:12px">All year: 20-min morning Bible and prayer, Friday fast (6 AM – 3 PM), invite 1 person monthly, last-Saturday spiritual reset, Sunday reset, monthly budget reset, journal 3x, 2 podcasts and 2 Pilates a week, 1 hangout a month.</p>');
+  Q.append(p);panels.push([b,p,goals]);
+});
+
+/* ---------- Money & weight ---------- */
+const M=$('money');
+const num=(parent,label,obj,key,ph)=>{
+  const l=el('label',{className:'field'},label);
+  const i=el('input',{type:'number',min:0,step:'any',inputMode:'decimal',placeholder:ph});
+  i.oninput=()=>{S[obj][key]=i.value;save();update()};
+  l.append(i);parent.append(l);return [i,obj,key];
+};
+const nums=[];
+const wc=card(M,'Weight progress');
+nums.push(num(wc,'Starting weight (kg)','weight','start','Add it when you are ready'),num(wc,'Current weight (kg)','weight','current','Today\'s number'));
+wc.insertAdjacentHTML('beforeend',bar('wb')+'<p id="wt"></p><p class="soft">Monthly checkpoints, 1.25 kg each. 12 kg is the goal, 15 kg is the stretch.</p><div class="chips" id="chips">'+MONTHS.map((m,i)=>'<div class="chip">'+m+'<br>'+(1.25*(i+1))+' kg</div>').join('')+'</div>');
+const ef=card(M,'Emergency fund');
+nums.push(num(ef,'Monthly essential expenses (₦)','money','expenses','Rent, food, transport, data…'),num(ef,'Saved so far (₦)','money','saved','Any amount counts'));
+ef.insertAdjacentHTML('beforeend','<p style="margin-top:10px">3-month goal: <strong id="t3"></strong></p>'+bar('e3')+'<p>6-month goal: <strong id="t6"></strong></p>'+bar('e6')+'<p class="soft" id="et"></p>');
+const mt=card(M,'MTNN monthly purchases');
+mt.insertAdjacentHTML('beforeend','<p class="soft" id="mc"></p>');
+const mg=el('div',{className:'chips'});mg.style.gridTemplateColumns='repeat(3,1fr)';mt.append(mg);
+MONTHS.forEach((m,i)=>mg.append(box(()=>!!S.mtnn[i],v=>S.mtnn[i]=v,m)));
+const fp=card(M,'Faceless Page: 3 posts a week');
+fp.insertAdjacentHTML('beforeend','<p class="soft" id="fr"></p>');
+dots(fp,'face',['Post 1','Post 2','Post 3'],()=>week(iso(monday(new Date()))),(k,v)=>{(S.weeks[iso(monday(new Date()))]||={})[k]=v});
+const fl=el('label',{className:'field'},'6-month monetization test starts');
+const fs=el('input',{type:'date'});fs.onchange=()=>{if(fs.value){S.faceStart=fs.value;save();update()}};
+fl.append(fs);fp.append(fl);
+fp.insertAdjacentHTML('beforeend','<div class="weeks" id="fw"></div><p class="soft" id="ft"></p>');
+
+/* ---------- Monthly ---------- */
+const Y=$('monthly');
+const fun=el('div',{className:'grid'});Y.append(fun);
+const bc=card(fun,'Weekend baking');
+bc.insertAdjacentHTML('beforeend','<p id="kt"></p>'+bar('kb')+'<div class="row"><button id="km" aria-label="One recipe fewer">−</button><span class="soft">New recipes baked</span><button id="kp" aria-label="One recipe more">+</button></div>');
+const ms=el('div',{className:'months'});ms.style.marginTop='14px';Y.append(ms);
+const monthCards=MONTHS.map((m,i)=>{
+  const last=new Date(2027,i+1,0,12);const sat=add(last,-((last.getDay()+1)%7));
+  const c=card(ms,m+' 2027');
+  c.insertAdjacentHTML('beforeend','<p class="soft" id="mn'+i+'"></p>');
+  [['spirit','Spiritual Reset, Sat '+sat.getDate()+' '+m+' (prayer, fasting, journaling)'],['budget','1-hour budget & goal reset (month end)'],['invite','Invite 1 person to church'],['social','1 social event or hangout'],['place','1 new place explored']]
+   .forEach(([k,t])=>c.append(box(()=>!!S.months[i+'-'+k],v=>S.months[i+'-'+k]=v,t)));
+  const list=el('div');
+  const f=el('div',{className:'book'});
+  const t=el('input',{type:'text',placeholder:'Add a goal'});t.setAttribute('aria-label','New goal for '+m);
+  const b=el('button',{textContent:'+'});b.setAttribute('aria-label','Add goal to '+m);
+  const addGoal=()=>{const v=t.value.trim();if(!v)return t.focus();(S.extra[i]||=[]).push({t:v,done:false});t.value='';save();update()};
+  b.onclick=addGoal;t.onkeydown=e=>{if(e.key==='Enter')addGoal()};
+  f.append(t,b);c.append(list,f);c.goals=list;
+  return c;
+});
+function goalRow(i,g,n){
+  const r=el('div',{className:'book'});
+  const l=el('label',{className:'check'});l.style.flex='1';
+  const x=el('input',{type:'checkbox',checked:g.done});
+  x.onchange=()=>{g.done=x.checked;save();update()};
+  l.append(x,el('span',{textContent:g.t}));
+  const del=el('button',{textContent:'×'});del.setAttribute('aria-label','Remove '+g.t);
+  del.onclick=()=>{S.extra[i].splice(n,1);save();update()};
+  r.append(l,del);return r;
+}
+$('km').onclick=()=>{S.bake=Math.max(0,S.bake-1);save();update()};
+$('kp').onclick=()=>{S.bake=Math.min(26,S.bake+1);save();update()};
+
+/* ---------- Reset ---------- */
+const ym=()=>iso(new Date()).slice(0,7), thisWk=()=>iso(monday(new Date()));
+const areas=[];
+function resetCard(title,key,items){
+  const c=card($('reset'),title);
+  items.forEach(([k,t])=>c.append(box(()=>!!S.resets[key()+k],v=>S.resets[key()+k]=v,t)));
+  const l=el('label',{className:'field'},'Wins, lessons and next steps');
+  const a=el('textarea',{rows:5});a.style.cssText='width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px';
+  a.oninput=()=>{S.notes[key()]=a.value;save()};l.append(a);c.append(l);areas.push([a,key]);
+}
+resetCard('Weekly reset (Sunday, 30 min)',thisWk,[['clean','Clean my space'],['plan','Plan the week'],['habits','Check this week’s habits'],['backup','Back up my progress']]);
+resetCard('Monthly reset',ym,[['budget','Review my budget (1 hour, last day)'],['goals','Review goals and plan next month'],['spirit','Spiritual reset: prayer, fasting, journaling'],['walk','Reflect on my spiritual walk']]);
+
+/* ---------- tabs & updates ---------- */
+const TABS=[['today','Today'],['quarters','Quarters'],['money','Milestones'],['monthly','Monthly'],['reset','Reset']];
+const nav=document.querySelector('nav');
+TABS.forEach(([id,t])=>{const b=el('button',{role:'tab',textContent:t});b.dataset.id=id;b.onclick=()=>show(id);nav.append(b)});
+function show(id){S.tab=id;save();update();window.scrollTo(0,0)}
+const naira=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+const kept=k=>{const d=S.days[k];return !!(d&&d.prayer&&d.calories&&d.ai)};
+function update(){
+  boxes.forEach(([i,get])=>i.checked=get());
+  TABS.forEach(([id])=>$(id).hidden=S.tab!==id);
+  [...nav.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===S.tab));
+  const now=parse(iso(new Date())),d=cur();
+  const days=Math.round((new Date(2027,0,1,12)-now)/864e5);
+  $('warm').hidden=days<=0;
+  $('warm').textContent='2027 starts in '+days+(days===1?' day':' days')+'. This is your warm-up: try things out, no pressure.';
+  $('date').textContent=(view?'':'Today, ')+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  $('next').disabled=!view;
+  let n=0,x=kept(iso(now))?now:add(now,-1);while(kept(iso(x))){n++;x=add(x,-1)}
+  $('streak').textContent=n?'🌿 '+n+'-day streak':'Your streak starts with one good day.';
+  if(document.activeElement!==wi)wi.value=S.window;
+  let ns=0,y=S.days[iso(now)]?.ns?now:add(now,-1);while(S.days[iso(y)]?.ns){ns++;y=add(y,-1)}
+  $('nsc').textContent='✦ '+ns+(ns===1?' day':' days')+' in a row';
+  const m=!!day().mvd;
+  mvdBtn.setAttribute('aria-pressed',m);
+  mvdBtn.textContent=m?'Minimum Viable Day is on. Tap to switch off':'Busy day? Switch to Minimum Viable Day';
+  anchorLabels.forEach(([s,f,h])=>s.textContent=m?h:f);
+  mini.hidden=!m;
+  const done=['prayer','calories','ai'].filter(k=>day()[k]).length;
+  $('cheer').textContent=done===3?'All three done. Well done, your day is anchored. 💚':done?done+' of 3 done. Lovely, keep going gently.':m?'Half-size still counts. Showing up is the win.':'One tick at a time. Start with the easiest.';
+  const ws=monday(d),f=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  $('range').textContent=f(ws)+' – '+f(add(ws,6));
+  [['workout',4],['journal',3],['podcast',2]].forEach(([k,t])=>$('c-'+k).textContent=count(week()[k])+' / '+t);
+
+  panels.forEach(([b,p,goals],i)=>{
+    b.setAttribute('aria-selected',i===S.q);p.hidden=i!==S.q;
+    const core=goals.filter(g=>!g[2]?.opt);
+    const c=core.filter(([id,,o={}])=>o.auto?o.auto():S.goals[id]).length;
+    $('qs'+i).textContent=c+' of '+core.length+' goals done'+(c===core.length?'. What a quarter! 🎉':'');
+    fill('qb'+i,c,core.length);
+  });
+  areas.forEach(([a,k])=>{if(document.activeElement!==a)a.value=S.notes[k()]||''});
+  notes.forEach(([s,f])=>s.textContent=f?f():'');
+
+  nums.forEach(([i,o,k])=>{if(document.activeElement!==i)i.value=S[o][k]});
+  const l=lost();fill('wb',l,15);
+  $('wt').textContent=S.weight.start&&S.weight.current?l+' kg of 12–15 kg'+(l>=12?'. Goal reached! 🎉':'. Steady is good.'):'Add both numbers to see your progress.';
+  [...$('chips').children].forEach((c,i)=>c.classList.toggle('on',l>=1.25*(i+1)));
+  const e=+S.money.expenses,s=+S.money.saved;
+  $('t3').textContent=e?naira(3*e):'add expenses first';$('t6').textContent=e?naira(6*e):'add expenses first';
+  fill('e3',s,3*e);fill('e6',s,6*e);
+  $('et').textContent=e?(s>=6*e?'6 months covered. Amazing! 🎉':(s/e).toFixed(1)+' months covered so far.'):'Your goals are worked out from your monthly expenses.';
+  $('mc').textContent=Object.values(S.mtnn).filter(Boolean).length+' of 12 months bought';
+
+  if(document.activeElement!==fs)fs.value=S.faceStart;
+  const tw=iso(monday(now));$('fr').textContent='This week: '+count(week(tw).face)+' of 3';
+  const st=monday(parse(S.faceStart));let full=0,h='';
+  for(let i=0;i<26;i++){const k=iso(add(st,7*i)),c=count(week(k).face);if(c>=3)full++;h+='<i class="'+(c>=3?'full':c?'some':'')+(k===tw?' cur':'')+'" title="Week '+(i+1)+': '+c+'/3"></i>'}
+  $('fw').innerHTML=h;$('ft').textContent=full+' of 26 weeks complete (one square per week)';
+
+  $('kt').textContent=S.bake+' / 26 recipes'+(S.bake?'':'. Your first bake is waiting.');fill('kb',S.bake,26);
+  $('km').disabled=S.bake<=0;$('kp').disabled=S.bake>=26;
+  monthCards.forEach((c,i)=>{
+    const isNow=now.getFullYear()===2027&&now.getMonth()===i;c.classList.toggle('now',isNow);
+    const c5=['spirit','budget','invite','social','place'].filter(k=>S.months[i+'-'+k]).length;
+    const mine=S.extra[i]||[];
+    c.goals.replaceChildren(...mine.map((g,n)=>goalRow(i,g,n)));
+    $('mn'+i).textContent=(c5+mine.filter(g=>g.done).length)+' of '+(5+mine.length)+(isNow?' · this month':'');
+  });
+}
+$('prev').onclick=()=>{view=iso(add(cur(),-1));update()};
+$('next').onclick=()=>{const n=iso(add(cur(),1));view=n>=iso(new Date())?null:n;update()};
+
+/* ---------- backup ---------- */
+let dl=null;
+window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+$('exp').onclick=async()=>{
+  const data=JSON.stringify(S,null,2),filename='my-2027-roadmap-backup-'+iso(new Date())+'.json';
+  try{
+    if(dl)await dl.save({filename,data});
+    else if(!window.claude){const a=el('a',{href:URL.createObjectURL(new Blob([data],{type:'application/json'})),download:filename});a.click()}
+    else{say('Download is not available here. Use "Copy backup text" instead.');return}
+    say('Backup saved. Keep it somewhere safe, like your email or Drive.');
+  }catch(e){say('Backup was not saved. You can try again or use "Copy backup text".')}
+};
+$('copy').onclick=async()=>{
+  const data=JSON.stringify(S);
+  try{await navigator.clipboard.writeText(data);say('Copied. Paste it into a note or email, and save it as a .json file to restore later.')}
+  catch(e){$('out').hidden=false;$('out').value=data;$('out').select();say('Select all the text below and copy it.')}
+};
+let pending=null;
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(o.v!==1||typeof o.days!=='object')throw 0;pending=o;$('confirm').hidden=false;say('')}
+  catch(x){say('That file does not look like a roadmap backup.')}
+};
+$('yes').onclick=()=>{S=Object.assign(blank(),pending);save();$('confirm').hidden=true;update();say('Restored. Welcome back!')};
+$('no').onclick=()=>$('confirm').hidden=true;
+
+load();
+if(!localStorage_has())S.q=Math.floor((new Date().getFullYear()===2027?new Date().getMonth():0)/3);
+function localStorage_has(){try{return !!localStorage.getItem(KEY)}catch(e){return false}}
+update();
+if(!storageOK)say('This browser is blocking storage, so changes will not be kept.');
+window.addEventListener('storage',()=>{load();update()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();update()}});
+</script>
+</body>
+</html>
